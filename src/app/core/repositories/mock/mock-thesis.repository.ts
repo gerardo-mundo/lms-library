@@ -1,9 +1,11 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { ApiResponse, err, ok, PageableResponse } from '@core/models/api-response.model';
+import { CreateThesisDto, Thesis, UpdateThesisDto } from '@core/models/thesis.model';
+import { environment } from '@env';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { ThesisRepository } from '../interfaces/thesis.repository';
-import { Thesis, CreateThesisDto, UpdateThesisDto } from '@core/models/thesis.model';
-import { ApiResponse, ok, err } from '@core/models/api-response.model';
 
 const MOCK_DELAY = 300;
 
@@ -32,8 +34,10 @@ export class MockThesisRepository extends ThesisRepository {
     { id: 't020', title: 'Data Visualization Techniques for Scientific Research', author: 'Paola Jiménez Arce', authorTwo: null, authorThree: null, university: 'Universidad de Guadalajara', thesisAdvisor: 'Dr. Luis Enrique Vega', bachelorDegree: 'Data Science' },
   ];
 
-  getAll(): Observable<ApiResponse<Thesis[]>> {
-    return of(ok<Thesis[]>([...this.theses])).pipe(delay(MOCK_DELAY));
+  private http = inject(HttpClient);
+
+  getAll(): Observable<PageableResponse<Thesis[]>> {
+    return this.http.get<PageableResponse<Thesis[]>>(`${environment.apiUrl}/theses`);
   }
 
   getById(id: string): Observable<ApiResponse<Thesis>> {
