@@ -2,9 +2,9 @@ import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import { ApplicationConfig, provideZoneChangeDetection } from "@angular/core";
 import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
 import {
-    PreloadAllModules,
-    provideRouter,
-    withPreloading,
+  PreloadAllModules,
+  provideRouter,
+  withPreloading,
 } from "@angular/router";
 
 import Lara from "@primeng/themes/lara";
@@ -22,9 +22,9 @@ import { ThesisRepository } from "@core/repositories/interfaces/thesis.repositor
 import { UserRepository } from "@core/repositories/interfaces/user.repository";
 
 import { ApiBookRepository } from "@core/repositories/book.repository";
-import { MockThesisRepository } from "@core/repositories/mock-thesis.repository";
 import { MockLoanRepository } from "@core/repositories/mock/mock-loan.repository";
 import { ApiPublicationRepository } from "@core/repositories/publication.repository";
+import { ApiThesisRepository } from "@core/repositories/thesis.repository";
 import { MockUserRepository } from "@core/repositories/user.repository";
 
 export const appConfig: ApplicationConfig = {
@@ -46,7 +46,7 @@ export const appConfig: ApplicationConfig = {
 
     // Repository bindings — swap these for HTTP implementations
     { provide: BookRepository, useClass: ApiBookRepository },
-    { provide: ThesisRepository, useClass: MockThesisRepository },
+    { provide: ThesisRepository, useClass: ApiThesisRepository },
     { provide: PublicationRepository, useClass: ApiPublicationRepository },
     { provide: UserRepository, useClass: MockUserRepository },
     { provide: LoanRepository, useClass: MockLoanRepository },

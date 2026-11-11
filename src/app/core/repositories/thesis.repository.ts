@@ -10,7 +10,7 @@ import { ThesisRepository } from './interfaces/thesis.repository';
 const MOCK_DELAY = 300;
 
 @Injectable()
-export class MockThesisRepository extends ThesisRepository {
+export class ApiThesisRepository extends ThesisRepository {
   private theses: Thesis[] = [];
 
   private http = inject(HttpClient);
