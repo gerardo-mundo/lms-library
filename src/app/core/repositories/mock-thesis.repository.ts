@@ -5,7 +5,7 @@ import { CreateThesisDto, Thesis, UpdateThesisDto } from '@core/models/thesis.mo
 import { environment } from '@env';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
-import { ThesisRepository } from '../interfaces/thesis.repository';
+import { ThesisRepository } from './interfaces/thesis.repository';
 
 const MOCK_DELAY = 300;
 
