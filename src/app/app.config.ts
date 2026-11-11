@@ -1,31 +1,31 @@
-import { ApplicationConfig, provideZoneChangeDetection } from "@angular/core";
-import {
-  provideRouter,
-  withPreloading,
-  PreloadAllModules,
-} from "@angular/router";
-import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
+import { ApplicationConfig, provideZoneChangeDetection } from "@angular/core";
+import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
+import {
+    PreloadAllModules,
+    provideRouter,
+    withPreloading,
+} from "@angular/router";
 
-import { providePrimeNG } from "primeng/config";
 import Lara from "@primeng/themes/lara";
-import { MessageService, ConfirmationService } from "primeng/api";
+import { ConfirmationService, MessageService } from "primeng/api";
+import { providePrimeNG } from "primeng/config";
 
-import { routes } from "./app.routes";
 import { authInterceptor } from "@core/auth/auth.interceptor";
+import { routes } from "./app.routes";
 
 // Repository DI — swap mock → HTTP here
 import { BookRepository } from "@core/repositories/interfaces/book.repository";
-import { ThesisRepository } from "@core/repositories/interfaces/thesis.repository";
-import { PublicationRepository } from "@core/repositories/interfaces/publication.repository";
-import { UserRepository } from "@core/repositories/interfaces/user.repository";
 import { LoanRepository } from "@core/repositories/interfaces/loan.repository";
+import { PublicationRepository } from "@core/repositories/interfaces/publication.repository";
+import { ThesisRepository } from "@core/repositories/interfaces/thesis.repository";
+import { UserRepository } from "@core/repositories/interfaces/user.repository";
 
 import { ApiBookRepository } from "@core/repositories/book.repository";
-import { MockThesisRepository } from "@core/repositories/mock/mock-thesis.repository";
+import { MockThesisRepository } from "@core/repositories/mock-thesis.repository";
+import { MockLoanRepository } from "@core/repositories/mock/mock-loan.repository";
 import { ApiPublicationRepository } from "@core/repositories/publication.repository";
 import { MockUserRepository } from "@core/repositories/user.repository";
-import { MockLoanRepository } from "@core/repositories/mock/mock-loan.repository";
 
 export const appConfig: ApplicationConfig = {
   providers: [
