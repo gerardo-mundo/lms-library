@@ -16,7 +16,7 @@ export class ApiThesisRepository extends ThesisRepository {
   private http = inject(HttpClient);
 
   getAll(): Observable<PageableResponse<Thesis[]>> {
-    return this.http.get<PageableResponse<Thesis[]>>(`${environment.apiUrl}/theses`);
+    return this.http.get<PageableResponse<Thesis[]>>(`${environment.apiUrl}/thesis/search`);
   }
 
   getById(id: string): Observable<ApiResponse<Thesis>> {
