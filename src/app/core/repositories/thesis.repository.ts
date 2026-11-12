@@ -20,8 +20,7 @@ export class ApiThesisRepository extends ThesisRepository {
   }
 
   getById(id: string): Observable<ApiResponse<Thesis>> {
-    const thesis = this.theses.find((t) => t.id === id);
-    return of(thesis ? ok<Thesis>(thesis) : err<Thesis>('Thesis not found')).pipe(delay(MOCK_DELAY));
+    return this.http.get<ApiResponse<Thesis>>(`${environment.apiUrl}/thesis/${id}`);
   }
 
   create(dto: CreateThesisDto): Observable<ApiResponse<Thesis>> {
