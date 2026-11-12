@@ -24,14 +24,7 @@ export class ApiThesisRepository extends ThesisRepository {
   }
 
   create(dto: CreateThesisDto): Observable<ApiResponse<Thesis>> {
-    const newThesis: Thesis = {
-      ...dto,
-      id: 't' + String(this.theses.length + 1).padStart(3, '0'),
-      authorTwo: dto.authorTwo ?? null,
-      authorThree: dto.authorThree ?? null,
-    };
-    this.theses = [newThesis, ...this.theses];
-    return of(ok<Thesis>(newThesis, 'Thesis created successfully')).pipe(delay(MOCK_DELAY));
+    return this.http.post<ApiResponse<Thesis>>(`${environment.apiUrl}/thesis/create`, dto);
   }
 
   update(id: string, dto: UpdateThesisDto): Observable<ApiResponse<Thesis>> {
