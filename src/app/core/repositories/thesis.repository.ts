@@ -28,10 +28,7 @@ export class ApiThesisRepository extends ThesisRepository {
   }
 
   update(id: string, dto: UpdateThesisDto): Observable<ApiResponse<Thesis>> {
-    const idx = this.theses.findIndex((t) => t.id === id);
-    if (idx === -1) return of(err<Thesis>('Thesis not found')).pipe(delay(MOCK_DELAY));
-    this.theses[idx] = { ...this.theses[idx], ...dto } as Thesis;
-    return of(ok<Thesis>(this.theses[idx], 'Thesis updated successfully')).pipe(delay(MOCK_DELAY));
+    return this.http.put<ApiResponse<Thesis>>(`${environment.apiUrl}/thesis/update/${id}`, dto);
   }
 
   delete(id: string): Observable<ApiResponse<void>> {
