@@ -1,10 +1,10 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Thesis, CreateThesisDto } from '@core/models/thesis.model';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CreateThesisDto, Thesis } from '@core/models/thesis.model';
+import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
-import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-thesis-form',
@@ -69,9 +69,12 @@ export class ThesisFormComponent implements OnChanges {
 
   private initForm(): void {
     this.form = this.fb.group({
-      title: ['', Validators.required], author: ['', Validators.required],
-      authorTwo: [''], authorThree: [''],
-      university: ['', Validators.required], thesisAdvisor: ['', Validators.required],
+      title: ['', Validators.required], 
+      author: ['', Validators.required],
+      authorTwo: [''], 
+      authorThree: [''],
+      university: ['', Validators.required], 
+      thesisAdvisor: ['', Validators.required],
       bachelorDegree: ['', Validators.required],
     });
   }
