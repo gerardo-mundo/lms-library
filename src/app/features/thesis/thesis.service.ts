@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { ThesisRepository } from '@core/repositories/interfaces/thesis.repository';
-import { Thesis, CreateThesisDto, UpdateThesisDto } from '@core/models/thesis.model';
 import { ApiResponse } from '@core/models/api-response.model';
+import { CreateThesisDto, Thesis, UpdateThesisDto } from '@core/models/thesis.model';
+import { ThesisRepository } from '@core/repositories/interfaces/thesis.repository';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ThesisService {
@@ -16,7 +16,7 @@ export class ThesisService {
   loadAll(): void {
     this._loading$.next(true);
     this.repo.getAll().subscribe({
-      next: (r) => { if (!r.error) this._items$.next(r.data); this._loading$.next(false); },
+      next: (r) => { if (!r.error) this._items$.next(r.data.content); this._loading$.next(false); },
       error: () => this._loading$.next(false),
     });
   }

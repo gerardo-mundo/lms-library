@@ -1,16 +1,16 @@
-import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { StatCardComponent } from "@shared/components/stat-card/stat-card.component";
-import { BookRepository } from "@core/repositories/interfaces/book.repository";
-import { ThesisRepository } from "@core/repositories/interfaces/thesis.repository";
-import { PublicationRepository } from "@core/repositories/interfaces/publication.repository";
-import { UserRepository } from "@core/repositories/interfaces/user.repository";
-import { LoanRepository } from "@core/repositories/interfaces/loan.repository";
 import { Loan } from "@core/models/loan.model";
+import { BookRepository } from "@core/repositories/interfaces/book.repository";
+import { LoanRepository } from "@core/repositories/interfaces/loan.repository";
+import { PublicationRepository } from "@core/repositories/interfaces/publication.repository";
+import { ThesisRepository } from "@core/repositories/interfaces/thesis.repository";
+import { UserRepository } from "@core/repositories/interfaces/user.repository";
+import { StatCardComponent } from "@shared/components/stat-card/stat-card.component";
+import { AvatarModule } from "primeng/avatar";
 import { CardModule } from "primeng/card";
 import { TableModule } from "primeng/table";
-import { AvatarModule } from "primeng/avatar";
 import { TagModule } from "primeng/tag";
 
 interface QuickLink {
@@ -232,7 +232,7 @@ export class DashboardComponent implements OnInit {
       if (!res.error) this.totalBooks = res.data.content.length;
     });
     this.thesisRepo.getAll().subscribe((res) => {
-      if (!res.error) this.totalThesis = res.data.length;
+      if (!res.error) this.totalThesis = res.data.content.length;
     });
     this.pubRepo.getAll().subscribe((res) => {
       if (!res.error) this.totalPublications = res.data.length;
