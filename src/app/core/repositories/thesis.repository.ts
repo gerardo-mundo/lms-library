@@ -28,7 +28,7 @@ export class ApiThesisRepository extends ThesisRepository {
   }
 
   update(id: string, dto: UpdateThesisDto): Observable<ApiResponse<Thesis>> {
-    return this.http.put<ApiResponse<Thesis>>(`${environment.apiUrl}/thesis/update/${id}`, dto);
+    return this.http.put<ApiResponse<Thesis>>(`${environment.apiUrl}/thesis/${id}`, dto);
   }
 
   delete(id: string): Observable<ApiResponse<void>> {
